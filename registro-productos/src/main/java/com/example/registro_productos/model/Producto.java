@@ -1,6 +1,6 @@
 package com.example.registro_productos.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+//import com.fasterxml.jackson.annotation.JsonBackReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -43,8 +43,11 @@ public class Producto {
     @Column(nullable = false)
     private Integer stock;
 
-    @ManyToOne
-    @JsonBackReference(value = "ref-producto-categoria")
-    @JoinColumn(name = "id_categoria", nullable = false, foreignKey = @ForeignKey(name = "fk_categoria"))
-    private CategoriaProducto categoriaProducto;
+    @Column(nullable = false)
+    private String categoria;
+
+    //@ManyToOne
+    //@JsonBackReference(value = "ref-producto-categoria")
+    //@JoinColumn(name = "id_categoria", nullable = false, foreignKey = @ForeignKey(name = "fk_categoria"))
+    //private CategoriaProducto categoriaProducto;
 }

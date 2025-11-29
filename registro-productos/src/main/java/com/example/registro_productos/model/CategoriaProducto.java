@@ -2,7 +2,7 @@ package com.example.registro_productos.model;
 
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+//import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -25,7 +25,7 @@ public class CategoriaProducto{
     @Column(nullable = false)
     private String categoria;
 
-    @OneToMany(mappedBy = "categoriaProducto")
-    @JsonManagedReference(value = "ref-producto-categoria")
-    private List<Producto> productos;
+    //@OneToMany(mappedBy = "categoriaProducto")
+    //@JsonManagedReference(value = "ref-producto-categoria")
+    //private List<Producto> productos;
 }

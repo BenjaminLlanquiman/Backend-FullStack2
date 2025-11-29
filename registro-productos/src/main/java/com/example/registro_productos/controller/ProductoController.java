@@ -128,7 +128,8 @@ public class ProductoController{
             productoActualizar.setPrecio(producto.getPrecio());
             productoActualizar.setStockCritico(producto.getStockCritico());
             productoActualizar.setStock(producto.getStock());
-            productoActualizar.setCategoriaProducto(producto.getCategoriaProducto());
+            productoActualizar.setCategoria(producto.getCategoria());
+            //productoActualizar.setCategoriaProducto(producto.getCategoriaProducto());
 
             productoService.guardarProducto(productoActualizar);
 
