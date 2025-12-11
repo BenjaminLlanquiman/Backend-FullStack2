@@ -73,7 +73,7 @@ public class UsuarioController {
             usuarioActualizar.setNombre(usuario.getNombre());
             usuarioActualizar.setApellidos(usuario.getApellidos());
             usuarioActualizar.setCorreo(usuario.getCorreo());
-            usuarioActualizar.setContrasena(usuario.getContrasena());
+            usuarioActualizar.setPassword(usuario.getPassword());
             usuarioActualizar.setRegiones(usuario.getRegiones());
             usuarioActualizar.setFechaNacimiento(usuario.getFechaNacimiento());
             usuarioActualizar.setTelefono(usuario.getTelefono());

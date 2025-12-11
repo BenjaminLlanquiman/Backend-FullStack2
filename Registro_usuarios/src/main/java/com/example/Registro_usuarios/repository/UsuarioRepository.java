@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 import com.example.Registro_usuarios.model.Usuario;
 
 @Repository
-
 public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     Optional<Usuario> findByCorreo(String correo);
     
