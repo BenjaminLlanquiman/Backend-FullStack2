@@ -46,6 +46,9 @@ public class Producto {
     @Column(nullable = false)
     private String categoria;
 
+    @Column(nullable = true)
+    private String imgUrl;
+
     //@ManyToOne
     //@JsonBackReference(value = "ref-producto-categoria")
     //@JoinColumn(name = "id_categoria", nullable = false, foreignKey = @ForeignKey(name = "fk_categoria"))

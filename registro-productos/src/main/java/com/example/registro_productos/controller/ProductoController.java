@@ -1,5 +1,8 @@
 package com.example.registro_productos.controller;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -9,6 +12,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,7 +24,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.example.registro_productos.model.Producto;
 import com.example.registro_productos.service.ProductoService;
@@ -129,6 +137,7 @@ public class ProductoController{
             productoActualizar.setStockCritico(producto.getStockCritico());
             productoActualizar.setStock(producto.getStock());
             productoActualizar.setCategoria(producto.getCategoria());
+            productoActualizar.setImgUrl(producto.getImgUrl());
             //productoActualizar.setCategoriaProducto(producto.getCategoriaProducto());
 
             productoService.guardarProducto(productoActualizar);
@@ -158,6 +167,41 @@ public class ProductoController{
             productoService.eliminarProducto(id);
             
             return ResponseEntity.noContent().build();
+        } catch(Exception e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    // Endpoints para la gestion de imagen
+    @PostMapping("/{id}/image")
+    public ResponseEntity<?> subirImagen(@PathVariable Integer id, @RequestParam("file") MultipartFile file) {
+        try {
+            String rutaAbsoluta = "src/main/java/com/example/registro_productos/images/";
+            String ruta = rutaAbsoluta + file.getOriginalFilename();
+            Path path = Paths.get(ruta);
+
+            Files.write(path, file.getBytes());
+
+            // Actualizar producto con ruta de la imagen
+            Producto producto = productoService.obtenerProductoPorId(id);
+            // Para que la ruta no sea dependiente del path
+            producto.setImgUrl("/api/v1/productos/images/" + file.getOriginalFilename());
+            productoService.guardarProducto(producto);
+
+            return ResponseEntity.ok("Imagen subida correctamente");
+        } catch(Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error al subir la imagen");
+        }
+    }
+
+    @GetMapping("/images/{filename}")
+    public ResponseEntity<Resource> obtenerImagen(@PathVariable String filename) {
+        try {
+            String rutaImagenes = "src/main/java/com/example/registro_productos/images";
+            Path path = Paths.get(rutaImagenes).resolve(filename);
+            Resource resource = new UrlResource(path.toUri());
+
+            return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, Files.probeContentType(path)).body(resource);
         } catch(Exception e) {
             return ResponseEntity.notFound().build();
         }
